@@ -4,7 +4,7 @@ lua54 'yes'
 
 name 'PixelGovApps'
 author 'Pixel RP'
-description 'Government LB Phone apps: Health, Police, DOJ (QBCore)'
+description 'Government LB Phone apps: Health, Police, DOJ (QB / QBX / ESX)'
 version '1.0.0'
 
 shared_scripts {
@@ -16,6 +16,7 @@ shared_scripts {
 
 client_scripts {
     'config/client_integrations.lua',
+    'bridge/client.lua',
     'locales/client.lua',
     'client/core.lua',
     'client/health.lua',
@@ -42,7 +43,12 @@ files {
 }
 
 dependencies {
-    'qb-core',
     'oxmysql',
     'lb-phone',
+}
+
+escrow_ignore {
+    'config/*.lua',
+    'bridge/*.lua',
+    'locales/*.lua',
 }

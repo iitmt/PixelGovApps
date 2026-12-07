@@ -1,52 +1,75 @@
-# PixelGovApps - تطبيقات الحكومة (LB Phone)
+<div align="center">
 
-تطبيقات Health و Police و DOJ صارت ريسورس واحد بدل `pixel-healthapp` و `pixel-policeapp` و `pixel-dojapp`.
+<img src="docs/health_icon.png" width="76"> <img src="docs/police_icon.png" width="76"> <img src="docs/doj_icon.png" width="76">
+
+# PixelGovApps
+
+تطبيقات الصحة + الشرطة + العدل لـ **lb-phone** في ريسورس واحد
+
+QBCore · Qbox · ESX
+
+</div>
+
+## 🏥 Health
+<img src="docs/health.png">
+
+## 🚓 Police
+<img src="docs/police.png">
+
+## ⚖️ DOJ
+<img src="docs/doj.png">
+
+## التوافق
+- QBCore / Qbox (qbx_core) / ESX — تلقائي أو حدده من `Config.Framework`
+- ox_inventory / qb-inventory — تلقائي
+- يحتاج: `oxmysql` و `lb-phone`
 
 ## التركيب
-1. احذف `pixel-healthapp` و `pixel-policeapp` و `pixel-dojapp`.
-2. حط `PixelGovApps` في resources.
-3. في `server.cfg` (الترتيب مهم):
+1. حط `PixelGovApps` في الريسورسز. الجداول تنسوى تلقائياً، والخطوط والأيقونات داخل الريسورس.
+2. في server.cfg **بعد** lb-phone والفريمورك:
+   ```
+   ensure PixelGovApps
+   ```
+3. احذف `pixel-healthapp` و `pixel-policeapp` و `pixel-dojapp` (هذا يغني عنهم).
+4. `refresh` ثم `ensure PixelGovApps`.
+
+## الكونفق
+| الملف | المحتوى |
+|---|---|
+| `config/main.lua` | الفريمورك، اللغة، الجداول، مفاتيح الميتاداتا، وضع الدوام في ESX |
+| `config/health.lua` | الصحة: الوظائف، المستشفيات، التأمين، المواعيد، SOS، و `Features` |
+| `config/police.lua` | الشرطة: الوظائف، أنواع البلاغات، السجلات، الرخص، المراكز، و `Features` |
+| `config/doj.lua` | العدل: الوظائف، تصنيفات القضايا، الأماكن، و `Features` |
+| `config/integrations.lua` | دوال الربط (سيرفر): التأمين، الفواتير، الأسرّة، الديسباتش، اللوحات، الدوام، آيتم القضية |
+| `config/client_integrations.lua` | ربط الكلاينت: الحالة الصحية، الإشعارات |
+
+### الميزات
+كل تطبيق فيه جدول `Features`. أي ميزة تخليها `false` تختفي من الواجهة وتنقفل من السيرفر.
+```lua
+Config.Police.Features.Bolo = false
+Config.Health.Features.Insurance = false
 ```
-ensure oxmysql
-ensure qb-core
-ensure lb-phone
-ensure PixelHealth
-ensure PixelPolice
-ensure PixelDoj
-ensure PixelGovApps
+
+### الربط (Integrations)
+كل دالة في `config/integrations.lua` قابلة للتعديل:
+- إذا `PixelHealth` / `PixelPolice` / `PixelDoj` شغالة يستخدم الإكسبورتات حقتها.
+- إذا مو شغالة يستخدم نظام داخلي (سجل، BOLO، قضايا) بدون أي ريسورس ثاني.
+
+لو عندك سكربت ثاني (ديسباتش أو فواتير) عدّل جسم الدالة بس:
+```lua
+Integrations.Health.Dispatch = function(src, data)
+    exports['ps-dispatch']:CustomAlert({ ... })
+end
 ```
-4. الجداول تنسوى تلقائي أول تشغيل (pixelhealth_history, pixelhealth_medicalid, pixelhealth_appointments, pixelpolice_records, pixelgov_bolos, pixeldoj_cases, pixeldoj_case_notes).
-5. زر الاتصال يحتاج شركات `ambulance` و `police` في `Config.Companies` حق lb-phone.
 
-## الجديد في v3
-- الثلاث تطبيقات في ريسورس واحد بنفس النظام والكول باكات.
-- شعار الشرطة صار ختم LSPD، وشعار العدل صار ختم DOJ، والشرطة صار لونها كحلي وذهبي.
-- لو PixelPolice أو PixelDoj مو شغالين، BOLO والقضايا والسجل الطبي يشتغلون بنظام داخلي بدون ما يخرب شي.
-- كل ميزة تقدر تقفلها، وتختفي من التطبيق وتنقفل من السيرفر.
-- الخطوط والأيقونات صارت داخل الريسورس، ما تعتمد على Google Fonts أو cdnjs.
-- كل الكول باكات فيها حد للطلبات، وكل أكشن يتحقق من الوظيفة والدوام والرتبة في السيرفر.
-- إصلاح `I18N is not defined` و `NormalizeLocale nil` (ملفات اللغة صارت داخل الملفات الأساسية).
+### اللغة
+تتبع لغة الجوال (ar/en) تلقائياً. النصوص في `locales/client.lua` وداخل `html/*/app.js`.
 
-## Health
-**للمواطن:** حالة صحية بشكل جسم إنسان (الإصابات، النزيف، الدرع، تضغط على الجزء يطلع اسمه وشدته)، طلب إسعاف بنوع الحالة ومتابعة البلاغ، اتصال مباشر، التأمين، سداد الديون، تكلفة العلاج، الأسرّة الفاضية، حجز مواعيد، هوية طبية، المستشفيات مع GPS، السجل الطبي.
+## ملاحظات
+- ESX: `Config.ESX.DutyMode = 'prefix'` لو تستخدم وظائف مثل `offpolice`، غيرها `'always'`.
+- كل الكول باكات فيها rate limit، وكل أكشن يتحقق من الوظيفة والدوام والرتبة والميزة في السيرفر.
 
-**للمسعف:** تسجيل دوام، النقاط وتقدم النقطة الجاية، البلاغات (استلام + blip ومسار + اتصال + ملف المريض + إنهاء)، المواعيد، الطاقم المتواجد، ملف المريض مع ملاحظات طبية. البلاغ يتقفل تلقائياً لما المريض ينحيا.
+---
 
-## Police
-**للمواطن:** بلاغ 911 (بلاغ مجهول الهوية ومتابعة حالة البلاغ)، حالة الخدمات، السجل الجنائي، السجن، الرخص، مركباته (ومين منها مطلوبة)، المخالفات والإنذارات، مواقع المراكز.
-
-**للعسكري (police / sheriff / fbi):** الدوام والنقاط والنداء، البلاغات (استجابة أكثر من وحدة، مسار، اتصال، ملف المبلغ)، البحث عن مواطن وفتح ملفه (بيانات، رخص، مركبات، إيقاف/تفعيل خدمات، إضافة وحذف سجلات)، BOLO (استعلام لوحة، تعميم، إلغاء تعميم)، الوحدات المتواجدة.
-
-## DOJ
-**للمواطن:** قائمة المحامين (المتواجد أول، اتصال، طلب)، رفع قضية (النوع، محامي محدد أو أي محامي، التفاصيل، 3 أدلة)، متابعة قضاياه ومحادثة مع المحامي، إلغاء القضية قبل قبولها.
-
-**للمحامي (doj):** الدوام، القضايا الواردة (قبول ويعطيه آيتم القضية، أو رفض)، القضايا النشطة (تحديثات، إغلاق مع الحكم)، الأرشيف، الزملاء.
-
-## عام
-- اللغة تتبع لغة الجوال (عربي / إنجليزي) والاتجاه يتغير تلقائياً.
-- الوضع الليلي ونظام 12/24 ساعة يتبعون إعدادات الجوال.
-
-## الصور
-![Health](docs/health.png)
-![Police](docs/police.png)
-![DOJ](docs/doj.png)
+## English
+Health, Police and DOJ apps for lb-phone in one resource. Auto-detects QBCore/Qbox/ESX and ox/qb inventory. Toggle any feature in each app's `Features` table (enforced server-side). Point integrations (dispatch, billing, insurance, plates, duty, case items) at your own scripts in `config/integrations.lua`; defaults use PixelHealth/PixelPolice/PixelDoj exports when running, otherwise built-in fallbacks. UI language follows the phone. Install: `ensure PixelGovApps` after lb-phone, remove the old pixel-*app resources.
