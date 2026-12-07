@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health</title>
+    <link rel="stylesheet" href="../vendor/tajawal/tajawal.css">
+    <link rel="stylesheet" href="../vendor/fa/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <header class="topbar">
+            <div class="brand">
+                <img src="logo.png" alt="">
+                <div class="brand-text">
+                    <span class="brand-sub" id="brandSub"></span>
+                    <span class="brand-title" id="pageTitle"></span>
+                </div>
+            </div>
+            <button class="icon-btn" id="refreshBtn" ><i class="fa-solid fa-rotate-right"></i></button>
+        </header>
+
+        <main class="content" id="content">
+            <div class="loading"><div class="pulse-logo"><img src="logo.png" alt=""></div><span data-i18n="loading"></span></div>
+        </main>
+
+        <nav class="tabbar" id="tabbar">
+            <button class="tab active" data-page="home"><i class="fa-solid fa-house-medical"></i><span data-i18n="tab_home"></span></button>
+            <button class="tab" data-page="sos"><i class="fa-solid fa-truck-medical"></i><span data-i18n="tab_sos"></span></button>
+            <button class="tab" data-page="services"><i class="fa-solid fa-grip"></i><span data-i18n="tab_services"></span></button>
+            <button class="tab" data-page="history"><i class="fa-solid fa-file-medical"></i><span data-i18n="tab_history"></span></button>
+            <button class="tab hidden" data-page="ems" id="emsTab"><i class="fa-solid fa-user-doctor"></i><span data-i18n="tab_ems"></span></button>
+        </nav>
+
+        <div class="modal-backdrop hidden" id="modal">
+            <div class="modal-sheet" id="modalSheet"></div>
+        </div>
+        <div class="toast-wrap" id="toasts"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
