@@ -155,6 +155,9 @@ local function AddAll()
     for app in pairs(Apps) do AddApp(app) end
 end
 
+-- prefix = NUI prefix used by the app UI (health_ / police_ / doj_)
+-- serverPrefix = server callback namespace (health: / police: / doj:)
+-- names = list of NUI callbacks forwarded straight to the server
 function Gov.RegisterApp(app, folder, prefix, names)
     if not Config[app].Enabled then return end
     Apps[app] = folder
