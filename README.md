@@ -30,8 +30,7 @@ QBCore · Qbox · ESX
    ```
    ensure PixelGovApps
    ```
-3. احذف `pixel-healthapp` و `pixel-policeapp` و `pixel-dojapp` (هذا يغني عنهم).
-4. `refresh` ثم `ensure PixelGovApps`.
+3. `refresh` ثم `ensure PixelGovApps`.
 
 ## الكونفق
 | الملف | المحتوى |
@@ -51,9 +50,7 @@ Config.Health.Features.Insurance = false
 ```
 
 ### الربط (Integrations)
-كل دالة في `config/integrations.lua` قابلة للتعديل:
-- إذا `PixelHealth` / `PixelPolice` / `PixelDoj` شغالة يستخدم الإكسبورتات حقتها.
-- إذا مو شغالة يستخدم نظام داخلي (سجل، BOLO، قضايا) بدون أي ريسورس ثاني.
+كل دالة في `config/integrations.lua` قابلة للتعديل. افتراضياً يشتغل بنظام داخلي (سجل طبي، BOLO، قضايا) بدون أي ريسورس ثاني.
 
 لو عندك سكربت ثاني (ديسباتش أو فواتير) عدّل جسم الدالة بس:
 ```lua
@@ -72,4 +69,4 @@ end
 ---
 
 ## English
-Health, Police and DOJ apps for lb-phone in one resource. Auto-detects QBCore/Qbox/ESX and ox/qb inventory. Toggle any feature in each app's `Features` table (enforced server-side). Point integrations (dispatch, billing, insurance, plates, duty, case items) at your own scripts in `config/integrations.lua`; defaults use PixelHealth/PixelPolice/PixelDoj exports when running, otherwise built-in fallbacks. UI language follows the phone. Install: `ensure PixelGovApps` after lb-phone, remove the old pixel-*app resources.
+Health, Police and DOJ apps for lb-phone in one resource. Auto-detects QBCore/Qbox/ESX and ox/qb inventory. Toggle any feature in each app's `Features` table (enforced server-side). Point integrations (dispatch, billing, insurance, plates, duty, case items) at your own scripts in `config/integrations.lua`; by default everything runs on built-in systems with no extra resources. UI language follows the phone. Install: `ensure PixelGovApps` after lb-phone.
